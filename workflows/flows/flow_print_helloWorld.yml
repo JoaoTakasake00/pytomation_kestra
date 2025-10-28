@@ -1,0 +1,9 @@
+id: first_flow_with_python
+namespace: company
+tasks:
+  - id: hello_world_python_file
+    type: io.kestra.plugin.scripts.python.Commands
+    namespaceFiles:
+      enabled: true
+    commands:
+      - python index.py
