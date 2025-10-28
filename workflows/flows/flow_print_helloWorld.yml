@@ -10,14 +10,18 @@ tasks:
 
   - id: create_json
     type: io.kestra.plugin.scripts.python.Commands
+    outputFiles:
+      - 'data.json'
     namespaceFiles:
       enabled: true
     commands:
-      - python workflows/print_Hello_World/tasks/create_json.py
+      - python workflows/print_Hello_World_and_read_json/tasks/create_json.py
   
   - id: read_json
     type: io.kestra.plugin.scripts.python.Commands
+    inputFiles: 
+      data.json: "{{ outputs.create_json.outputFiles['data.json'] }}"
     namespaceFiles:
       enabled: true
     commands:
-      - python workflows/print_Hello_World/tasks/read_json.py
+      - python workflows/print_Hello_World_and_read_json/tasks/read_json.py
