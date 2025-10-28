@@ -6,4 +6,4 @@ tasks:
     namespaceFiles:
       enabled: true
     commands:
-      - python index.py
+      - python workflows/print_Hello_World/tasks/hello_world.py
