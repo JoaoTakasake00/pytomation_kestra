@@ -7,3 +7,17 @@ tasks:
       enabled: true
     commands:
       - python workflows/print_Hello_World/tasks/hello_world.py
+
+  - id: create_json
+    type: io.kestra.plugin.scripts.python.Commands
+    namespaceFiles:
+      enabled: true
+    commands:
+      - python workflows/print_Hello_World/tasks/create_json.py
+  
+  - id: read_json
+    type: io.kestra.plugin.scripts.python.Commands
+    namespaceFiles:
+      enabled: true
+    commands:
+      - python workflows/print_Hello_World/tasks/read_json.py
