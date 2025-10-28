@@ -6,8 +6,11 @@ tasks:
     namespaceFiles:
       enabled: true
     commands:
-      - python workflows/print_Hello_World/tasks/hello_world.py
+      - python workflows/print_hello_world/tasks/hello_world.py
 
+id: create_and_read_json
+namespace: company
+tasks:
   - id: create_json
     type: io.kestra.plugin.scripts.python.Commands
     outputFiles:
@@ -15,7 +18,7 @@ tasks:
     namespaceFiles:
       enabled: true
     commands:
-      - python workflows/print_Hello_World_and_read_json/tasks/create_json.py
+      - python workflows/create_and_read_json/tasks/create_json.py
   
   - id: read_json
     type: io.kestra.plugin.scripts.python.Commands
@@ -24,4 +27,4 @@ tasks:
     namespaceFiles:
       enabled: true
     commands:
-      - python workflows/print_Hello_World_and_read_json/tasks/read_json.py
+      - python workflows/create_and_read_json/tasks/read_json.py
